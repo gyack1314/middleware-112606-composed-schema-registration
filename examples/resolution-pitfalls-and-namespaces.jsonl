@@ -1,0 +1,11 @@
+{"at":0,"kind":"definition","record":{"owner":"base","name":"Mode","rev":1,"kind":"enum","symbols":["run"],"refs":[]}}
+{"at":0,"kind":"definition","record":{"owner":"vendor","name":"Mode","rev":1,"kind":"enum","symbols":["fast","slow"],"refs":[]}}
+{"at":1,"kind":"definition","record":{"owner":"tele","name":"Reading","rev":1,"kind":"record","fields":[{"id":1,"type":"base/Mode","required":true},{"id":2,"type":"vendor/Mode","required":true}],"refs":[{"owner":"base","name":"Mode","lo":1,"hi":1},{"owner":"vendor","name":"Mode","lo":1,"hi":1}]}}
+{"at":2,"kind":"propose","record":{"subject":"reading","root":["tele","Reading",1],"grant":"reading-g","until":50}}
+{"at":3,"kind":"publish","record":{"subject":"reading","pos":1,"grant":"reading-g","body":{"1":"run","2":"fast"}}}
+{"at":4,"kind":"definition","record":{"owner":"miss","name":"HasGhost","rev":1,"kind":"record","fields":[{"id":1,"type":"ghost/Ghost","required":true}],"refs":[{"owner":"ghost","name":"Ghost","lo":1,"hi":1}]}}
+{"at":5,"kind":"propose","record":{"subject":"missing-case","root":["miss","HasGhost",1],"grant":"missing-g","until":10}}
+{"at":6,"kind":"definition","record":{"owner":"cyc","name":"A","rev":1,"kind":"record","fields":[{"id":1,"type":"cyc/B","required":true}],"refs":[{"owner":"cyc","name":"B","lo":1,"hi":1}]}}
+{"at":7,"kind":"definition","record":{"owner":"cyc","name":"B","rev":1,"kind":"record","fields":[{"id":1,"type":"cyc/A","required":true}],"refs":[{"owner":"cyc","name":"A","lo":1,"hi":1}]}}
+{"at":8,"kind":"propose","record":{"subject":"cycle-case","root":["cyc","A",1],"grant":"cycle-g","until":10}}
+{"at":9,"kind":"inspect","record":{"grant":"reading-g"}}

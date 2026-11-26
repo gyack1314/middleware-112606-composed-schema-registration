@@ -10,3 +10,6 @@ coverage/
 __pycache__/
 *.py[cod]
 .DS_Store
+
+# 本地契约注册中心的持久化目录
+.contract-registry/
