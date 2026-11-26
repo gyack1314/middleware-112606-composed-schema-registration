@@ -1,0 +1,13 @@
+{"at":0,"kind":"definition","record":{"owner":"base","name":"Mode","rev":1,"kind":"enum","symbols":["run"],"refs":[]}}
+{"at":0,"kind":"definition","record":{"owner":"base","name":"Mode","rev":2,"kind":"enum","symbols":["run","idle"],"refs":[]}}
+{"at":1,"kind":"definition","record":{"owner":"sim","name":"Pose","rev":1,"kind":"record","fields":[{"id":1,"type":"base/Mode","required":true}],"refs":[{"owner":"base","name":"Mode","lo":1,"hi":1}]}}
+{"at":2,"kind":"propose","record":{"subject":"pose","root":["sim","Pose",1],"grant":"old","until":40}}
+{"at":3,"kind":"protect","record":{"subject":"pose","grant":"old"}}
+{"at":4,"kind":"publish","record":{"subject":"pose","pos":1,"grant":"old","body":{"1":"run"}}}
+{"at":5,"kind":"definition","record":{"owner":"sim","name":"Pose","rev":2,"kind":"record","fields":[{"id":1,"type":"base/Mode","required":true}],"refs":[{"owner":"base","name":"Mode","lo":1,"hi":2}]}}
+{"at":6,"kind":"propose","record":{"subject":"pose","root":["sim","Pose",2],"grant":"fits","until":30}}
+{"at":7,"kind":"definition","record":{"owner":"sim","name":"Pose","rev":3,"kind":"record","fields":[{"id":1,"type":"base/Mode","required":true}],"refs":[{"owner":"base","name":"Mode","lo":2,"hi":2}]}}
+{"at":8,"kind":"propose","record":{"subject":"pose","root":["sim","Pose",3],"grant":"blocked","until":30}}
+{"at":9,"kind":"restart","record":{}}
+{"at":10,"kind":"inspect","record":{"grant":"fits"}}
+{"at":11,"kind":"inspect","record":{"subject":"pose","pos":1}}

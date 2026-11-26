@@ -1,0 +1,13 @@
+{"at":0,"kind":"definition","record":{"owner":"base","name":"Mode","rev":1,"kind":"enum","symbols":["run"],"refs":[]}}
+{"at":0,"kind":"definition","record":{"owner":"base","name":"Mode","rev":2,"kind":"enum","symbols":["run","idle"],"refs":[]}}
+{"at":1,"kind":"definition","record":{"owner":"a","name":"A","rev":1,"kind":"record","fields":[{"id":1,"type":"base/Mode","required":true}],"refs":[{"owner":"base","name":"Mode","lo":1,"hi":1}]}}
+{"at":1,"kind":"definition","record":{"owner":"b","name":"B","rev":1,"kind":"record","fields":[{"id":1,"type":"base/Mode","required":true}],"refs":[{"owner":"base","name":"Mode","lo":2,"hi":2}]}}
+{"at":2,"kind":"definition","record":{"owner":"sim","name":"Pair","rev":1,"kind":"record","fields":[{"id":1,"type":"a/A","required":true},{"id":2,"type":"b/B","required":true}],"refs":[{"owner":"a","name":"A","lo":1,"hi":1},{"owner":"b","name":"B","lo":1,"hi":1}]}}
+{"at":3,"kind":"propose","record":{"subject":"pair","root":["sim","Pair",1],"grant":"conflict","until":20}}
+{"at":4,"kind":"propose","record":{"subject":"a","root":["a","A",1],"grant":"held","until":20}}
+{"at":5,"kind":"publish","record":{"subject":"a","pos":1,"grant":"held","body":{"1":"run"}}}
+{"at":6,"kind":"cancel","record":{"grant":"held"}}
+{"at":7,"kind":"remove","record":{"owner":"base","name":"Mode","rev":1,"hard":false}}
+{"at":8,"kind":"inspect","record":{"subject":"a","pos":1}}
+{"at":9,"kind":"forget","record":{"subject":"a","through":1}}
+{"at":10,"kind":"remove","record":{"owner":"base","name":"Mode","rev":1,"hard":false}}
